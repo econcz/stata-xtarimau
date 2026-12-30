@@ -1,4 +1,4 @@
-* CERTIFICATION FILE for xtarimau 1.2.1
+* CERTIFICATION FILE for xtarimau 1.2.2
 * (reference values computed with panelauto() of rpanelauto 1.1.0 and
 *  forecast::auto.arima() of forecast 9.1.0; relative tolerance 1e-4)
 version 16.0

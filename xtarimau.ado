@@ -1,4 +1,4 @@
-*! version 1.2.1  30dec2026  I I Bolotov
+*! version 1.2.2  30dec2026  I I Bolotov
 program define xtarimau, rclass
 	version 16.0
 	/*

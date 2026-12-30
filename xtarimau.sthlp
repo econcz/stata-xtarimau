@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.2.1  30dec2026}{...}
+{* *! version 1.2.2  30dec2026}{...}
 {vieweralsosee "arimaauto" "help arimaauto"}{...}
 {vieweralsosee "[TS] arima" "mansection TS arima"}{...}
 {vieweralsosee "[TS] arima postestimation" "help arima postestimation"}{...}
@@ -172,7 +172,7 @@ appended to a {cmd:.ster} file. Its sister programs are {helpb xtetsu}
 regressions).
 
 {pstd}
-{bf:Version of the R package forecast.} Option {opt r} of {cmd:xtarimau} 1.2.1
+{bf:Version of the R package forecast.} Option {opt r} of {cmd:xtarimau} 1.2.2
 corresponds, with {helpb arimaauto} 1.3.0, to {bf:rpanelauto} 1.1.0 with
 {cmd:auto.arima()} of {bf:forecast} 9.1.0 (CRAN, December 10, 2026).
 
@@ -496,10 +496,10 @@ files in single precision ({cmd:float}) differ slightly from R's
 doubles.{p_end}
 
 {marker whatsnew}{...}
-{title:What's new in version 1.2.1}
+{title:What's new in version 1.2.2}
 
 {pstd}
-Version 1.2.1 refers to {bf:forecast} 9.1.0 and {helpb arimaauto} 1.3.0,
+Version 1.2.2 refers to {bf:forecast} 9.1.0 and {helpb arimaauto} 1.3.0,
 which can select other models than {bf:forecast} 9.0.x, and to
 {bf:rpanelauto} by its released version, 1.1.0 (it was called 1.2.0 here).
 
