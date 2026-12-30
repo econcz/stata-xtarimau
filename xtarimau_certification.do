@@ -77,4 +77,28 @@ quietly xtarimau invest if company <= 2, r forecast(2) reverse
 matrix F = r(forecasts)
 assert missing(F[1,3]) & missing(F[2,3]) & missing(F[3,3])
 
+* gaps(fill): the missing periods are filtered, as in R, and the data are
+* unchanged; a panel with 3 observations is estimated
+webuse grunfeld, clear
+drop if company == 1 & inlist(year, 1940, 1945, 1946)
+drop if company == 2 & year > 1937
+local N = _N
+quietly xtarimau invest if company <= 3, r gaps(fill) forecast(1)
+matrix M = r(models)
+matrix F = r(forecasts)
+assert _N == `N' & rowsof(M) == 3
+assert F[1,3] == 1955 & F[2,3] == 1938 & F[3,3] == 1955
+assert reldif(M[1,colnumb(M,"aicc")], 193.686366) < 1e-5
+assert missing(M[2,colnumb(M,"aicc")])
+assert reldif(M[3,colnumb(M,"aicc")], 185.174845) < 1e-5
+assert reldif(F[1,4], 1693.084594) < 1e-4
+assert reldif(F[1,5], 1456.936788) < 1e-4
+assert reldif(F[1,6], 1929.232401) < 1e-4
+assert reldif(F[2,4], 345.033323) < 1e-4
+assert reldif(F[2,5], 89.642771) < 1e-4
+assert reldif(F[2,6], 600.423876) < 1e-4
+assert reldif(F[3,4], 189.60001) < 1e-4
+assert reldif(F[3,5], 131.149155) < 1e-4
+assert reldif(F[3,6], 248.050865) < 1e-4
+
 di as res _n "xtarimau: all certification checks passed"

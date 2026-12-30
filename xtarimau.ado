@@ -238,6 +238,7 @@ program define xtarimau, rclass
 		loc newv `r(varlist)'
 		if "`newv'" != "" {
 			qui keep `panelvar' `timevar' `newv'
+			qui drop if missing(`panelvar')			 // periods of tsfill
 			qui save `tmpf', replace
 		}
 		restore
@@ -407,4 +408,3 @@ void _xtarimau_hetero(string scalar models, string scalar out)
 	                          "mean", "sd")'))
 }
 end
-* an extra line to even the total number

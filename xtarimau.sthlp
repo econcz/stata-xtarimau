@@ -361,10 +361,11 @@ and of {cmd:xtarimau}.
         {cmd:. xtarimau calories, noseasonal}
         {cmd:. capture noisily xtarimau calories, noseasonal gaps(stop)}
 
-        * filled gaps: fixed orders or stationary models are needed
+        * filled gaps: the default mode needs fixed orders or no tests
         {cmd:. xtarimau calories, stationary noseasonal gaps(fill)}
+        {cmd:. xtarimau calories, r noseasonal gaps(fill)}
 
-        * a panel with 3 observations fails (r(2000))
+        * a panel with 3 observations fails (r(2000)), but not with option r
         {cmd:. sysuse xtline1, clear}
         {cmd:. drop if person == 2 & day > day[1] + 2}
         {cmd:. capture noisily xtarimau calories, noseasonal}
@@ -467,18 +468,23 @@ With {opt gaps(warn)}, it displays {it:warning: panel #: # gap(s) in}
 {marker limitations}{...}
 {title:Limitations}
 
-{phang}{c -} {bf:Gaps.} With {opt gaps(fill)}, {helpb arima} filters over
-the missing values, but the unit root tests need series without gaps: the
-default mode then needs fixed orders ({opt arima()} and {opt sarima()}) or
-{opt stationary} and {opt noseasonal}, and option {opt r} fails (r(459)).
+{phang}{c -} {bf:Gaps.} With {opt gaps(fill)}, the missing values are
+filtered over. With option {opt r}, the results are those of R. The unit root
+tests of the default mode need series without gaps: it then needs fixed
+orders ({opt arima()} and {opt sarima()}) or {opt stationary} and
+{opt noseasonal}.
 {opt gaps(warn)} treats the series as equally spaced; the time of its
 forecasts follows the last observation, as in Python and Julia
 ({bf:rpanelauto} 1.1.0 counts from the first observation, so that the time
 can fall into the sample).{p_end}
 
-{phang}{c -} {bf:Short panels.} A panel too short for {helpb arimaauto}
-fails (e.g. r(2000)), where R's {cmd:auto.arima()} may return a degenerate
-model; use {opt onerror(warn)} or {opt onerror(skip)}.{p_end}
+{phang}{c -} {bf:Missing values.} Missing values at the end of a panel are
+left out, unless the option {opt missing} of {helpb arimaauto} is specified
+with {opt r}: R keeps them, and its forecasts begin after them.{p_end}
+
+{phang}{c -} {bf:Short panels.} A panel too short for the default mode of
+{helpb arimaauto} fails (e.g. r(2000)); use {opt onerror(warn)} or
+{opt onerror(skip)}. With option {opt r}, it gets the model of R.{p_end}
 
 {phang}{c -} {bf:Number of panels.} Stata keeps at most 300 stored
 estimates; with more panels, {opt export()} is required.{p_end}
@@ -500,6 +506,8 @@ which can select other models than {bf:forecast} 9.0.x, and to
 {pstd}
 With {opt gaps(warn)}, the time of the forecasts in {cmd:r(forecasts)} now
 follows the last observation, as in Python and Julia; it was missing.
+{opt gaps(fill)} now works with option {opt r}, and constant, incomplete and
+very short panels get the models of R (see {helpb arimaauto}).
 
 {title:What's new in version 1.2.0}
 
@@ -603,4 +611,4 @@ seasonal unit root hypothesis. {it:Journal of Econometrics} 141: 548–573.
 
 {phang}
 Schwert, G. W. 1989. Tests for unit roots: A Monte Carlo investigation.
-{it:Journal of Business and Economic Statistics} 7: 147–159.{p_end}
+{it:Journal of Business and Economic Statistics} 7: 147–159.
