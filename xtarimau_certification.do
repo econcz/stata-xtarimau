@@ -1,6 +1,6 @@
-* CERTIFICATION FILE for xtarimau 1.2.0
-* (reference values computed with panelauto() of rpanelauto 1.2.0 and
-*  forecast::auto.arima() of forecast 9.0.2; relative tolerance 1e-4)
+* CERTIFICATION FILE for xtarimau 1.2.1
+* (reference values computed with panelauto() of rpanelauto 1.1.0 and
+*  forecast::auto.arima() of forecast 9.1.0; relative tolerance 1e-4)
 version 16.0
 clear all
 set more off
@@ -66,5 +66,15 @@ assert reldif(F[6,4], 33.099998) < 1e-4
 assert reldif(F[6,5], -49.562079) < 1e-4
 assert reldif(F[6,6], 115.762075) < 1e-4
 
+* gaps(warn): the forecasts follow the last observation (1954), and backcasts
+* have no time
+webuse grunfeld, clear
+drop if company == 1 & inlist(year, 1940, 1945, 1946)
+quietly xtarimau invest if company <= 2, r forecast(2)
+matrix F = r(forecasts)
+assert F[1,3] == 1955 & F[2,3] == 1956 & F[3,3] == 1955 & F[4,3] == 1956
+quietly xtarimau invest if company <= 2, r forecast(2) reverse
+matrix F = r(forecasts)
+assert missing(F[1,3]) & missing(F[2,3]) & missing(F[3,3])
+
 di as res _n "xtarimau: all certification checks passed"
-* an extra line to even the total number

@@ -1,4 +1,4 @@
-*! version 1.2.0  09dec2026  I I Bolotov
+*! version 1.2.1  30dec2026  I I Bolotov
 program define xtarimau, rclass
 	version 16.0
 	/*
@@ -6,20 +6,21 @@ program define xtarimau, rclass
 		panel with arimaauto, the sister program of xtetsu. The user can run a
 		command or program before and after each estimation, generating new
 		variables, and export the estimates to a .ster file. With option r, it
-		corresponds to panelauto() of the R package rpanelauto 1.2.0 with
-		estimate = forecast::auto.arima: a table of the models, the dispersion
-		of the selected orders, forecasts with prediction intervals, and the
-		handling of errors, gaps and reverse time order (backcasts).
+		corresponds to panelauto() of the R package rpanelauto 1.1.0 with
+		estimate = forecast::auto.arima (forecast 9.1.0): a table of the
+		models, the dispersion of the selected orders, forecasts with
+		prediction intervals, and the handling of errors, gaps and reverse
+		time order (backcasts).
 
 		Author: Ilya Bolotov, MBA, Ph.D.
-		Date: 9 December 2026
+		Date: 30 December 2026
 	*/
 	tempname panelval limits models hetero fcast row afc
 	tempfile tmpf
 	// check for arimaauto
 	cap which arimaauto
 	if _rc {
-		di as err "arimaauto not found; install arimaauto 1.2.0 or later"
+		di as err "arimaauto not found; install arimaauto 1.3.0 or later"
 		exit 499
 	}
 	// replay last result
@@ -59,7 +60,7 @@ program define xtarimau, rclass
 		FORecast(integer 0) FLevel(cilevel) *								///
 	]
 	// adjust and preprocess options
-	loc rmode = ustrregexm(" `options' ", " r ")		 // option r of arimaauto
+	loc rmode = ustrregexm(" `options' ", " r ")		// option r of arimaauto
 	loc tmp = ustrregexm(`"`options'"', ".*ic[(](\w+)[)].*", 1)
 	loc ic  = strlower(ustrregexs(1))
 	if "`ic'" == "" loc ic = cond(`rmode', "aicc", "aic")
@@ -132,6 +133,7 @@ program define xtarimau, rclass
 			loc ngaps = r(N_gaps)
 		}
 		loc tvar `timevar'
+		loc shift 0
 		if `ngaps' & "`gaps'" == "stop" {
 			di as err "panel `pval': `ngaps' gap(s) in `timevar'"
 			exit 459
@@ -145,12 +147,15 @@ program define xtarimau, rclass
 				gen double `pos' = `timevar'[1] + (_n - 1) * `delta'
 				format `pos' `tfmt'
 				tsset `pos', delta(`delta')
+				/* the forecasts follow the last observation                  */
+				loc shift = `timevar'[_N] - `pos'[_N]
 			}
 			loc tvar `pos'
 		}
 		if `ngaps' & "`gaps'" == "fill" {
-			/* missing values in the missing periods; arima filters over them */
-			/* (Kalman filter), the unit root tests need a series without gaps */
+			/* missing values in the missing periods; arima filters over      */
+			/* them (Kalman filter), the unit root tests need a series        */
+			/* without gaps                                                   */
 			qui tsfill
 		}
 		if "`reverse'" != "" {
@@ -161,6 +166,7 @@ program define xtarimau, rclass
 				tsset `rtime', delta(`delta')
 			}
 			loc tvar `rtime'
+			loc shift .							 // backcasts have no time
 		}
 		/* run preestimation command/program (= multiple commands)            */
 		if trim(`"`preestimation'"') != "" {
@@ -204,9 +210,7 @@ program define xtarimau, rclass
 			if `forecast' {
 				cap confirm mat `afc'
 				if ! _rc {
-					mata: _xtarimau_fc("`afc'", `pval',					///
-						`=("`reverse'" != "") | ("`tvar'" == "`pos'")',		///
-						"`fcast'")
+					mata: _xtarimau_fc("`afc'", `pval', `shift', "`fcast'")
 				}
 			}
 		}
@@ -271,8 +275,8 @@ program define xtarimau, rclass
 		matlist `hetero', format(%9.4g)
 		if `"`sdtest'"' != "" {
 			di as txt "note: sdtest now reports the dispersion of the"		///
-					  " selected orders; a variance test against 0 is not a"	///
-					  " valid test of discrete orders"
+					  " selected orders; a variance test against 0 is not"	///
+					  " a valid test of discrete orders"
 		}
 	}
 	// return output
@@ -334,15 +338,16 @@ void _xtarimau_best(string scalar ic, string scalar out, real scalar period)
 
 // forecasts of a panel: r(forecasts) of arimaauto (step, time, mean, lower
 // and upper limits; with option r, the forecasts and intervals of R's
-// forecast::forecast()), with the panel in the first column
-void _xtarimau_fc(string scalar af, real scalar pval, real scalar notime,
+// forecast::forecast()), with the panel in the first column; shift moves the
+// time behind the last observation (gaps) or is missing (reverse)
+void _xtarimau_fc(string scalar af, real scalar pval, real scalar shift,
                   string scalar out)
 {
 	real matrix F
 	F = st_matrix(af)
 	if (!rows(F) | cols(F) < 5) return
 	F = J(rows(F), 1, pval), F[,1..5]
-	if (notime) F[,3] = J(rows(F), 1, .)
+	F[,3] = F[,3] :+ shift
 	if (rows(st_matrix(out))) F = st_matrix(out) \ F
 	st_matrix(out, F)
 }
@@ -402,3 +407,4 @@ void _xtarimau_hetero(string scalar models, string scalar out)
 	                          "mean", "sd")'))
 }
 end
+* an extra line to even the total number

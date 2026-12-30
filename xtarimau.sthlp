@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.2.0  09dec2026}{...}
+{* *! version 1.2.1  30dec2026}{...}
 {vieweralsosee "arimaauto" "help arimaauto"}{...}
 {vieweralsosee "[TS] arima" "mansection TS arima"}{...}
 {vieweralsosee "[TS] arima postestimation" "help arima postestimation"}{...}
@@ -27,7 +27,7 @@ heterogeneous panel, selected by {helpb arimaauto}
 {title:Requirements}
 
 {phang}
-Stata 16 or later and {helpb arimaauto} 1.2.0 or later
+Stata 16 or later and {helpb arimaauto} 1.3.0 or later
 ({net search arimaauto:SSC} or the conda channel {bf:ilyabolotov}). The
 default mode of {helpb arimaauto}
 uses the community-contributed unit root tests {net sj 16-3 st0453:{bf:hegy}}
@@ -161,7 +161,7 @@ unit root tests ({helpb hegy}, {helpb dfgls} and {helpb kpss}) and searches
 the orders of the ARMA part as the algorithm of Hyndman and Khandakar (2008).
 With option {opt r}, it reproduces {cmd:auto.arima()} of the R package
 {bf:forecast} in every panel: {cmd:xtarimau} then corresponds to
-{cmd:panelauto()} of the R package {bf:rpanelauto} 1.2.0 with
+{cmd:panelauto()} of the R package {bf:rpanelauto} 1.1.0 with
 {cmd:estimate = forecast::auto.arima}.
 
 {pstd}
@@ -170,6 +170,11 @@ stored as {bf:ts_}{it:#} ({it:#} being the position of the panel) or
 appended to a {cmd:.ster} file. Its sister programs are {helpb xtetsu}
 (exponential smoothing in every panel) and {helpb xtrevu} (reverse
 regressions).
+
+{pstd}
+{bf:Version of the R package forecast.} Option {opt r} of {cmd:xtarimau} 1.2.1
+corresponds, with {helpb arimaauto} 1.3.0, to {bf:rpanelauto} 1.1.0 with
+{cmd:auto.arima()} of {bf:forecast} 9.1.0 (CRAN, December 10, 2026).
 
 {marker methods}{...}
 {title:Methods}
@@ -221,7 +226,7 @@ several), its share, the mean and the standard deviation.
 
 {pstd}
 {bf:Comparison with R.} With option {opt r}, {cmd:xtarimau} corresponds to
-{cmd:panelauto()} of {bf:rpanelauto} 1.2.0:
+{cmd:panelauto()} of {bf:rpanelauto} 1.1.0:
 
 {p2colset 9 32 34 2}{...}
 {p2col:{it:xtarimau}}{it:R's rpanelauto}{p_end}
@@ -261,14 +266,16 @@ variables they create are merged into the dataset, e.g.
 {pstd}
 {bf:Agreement with R.} With option {opt r}, the selected models, criteria,
 forecasts and prediction intervals agree with {cmd:panelauto()} of
-{bf:rpanelauto} 1.2.0: on the Grunfeld data, the AICc agree within
-2.1e-5 and the forecasts within 1.5e-5 (relative), and
+{bf:rpanelauto} 1.1.0 and {bf:forecast} 9.1.0. In a test of 105 annual,
+quarterly and monthly series, also in reverse time order, R, Python, Julia
+and Stata selected the same models; the criteria agree within 1e-7 and the
+forecasts and their limits within 2e-5 (relative), and
 {cmd:r(heterogeneity)} is identical. The default mode is specific to Stata.
 
 {pstd}
 {bf:Equivalents in other languages.} The same panel wrapper is available in
 R ({browse "https://github.com/econcz/rpanelauto":rpanelauto}; version
-1.2.0 is needed, which is on GitHub while CRAN has 1.0.0), Python
+1.1.0 or later), Python
 ({browse "https://github.com/econcz/pypanelauto":pypanelauto}) and Julia
 ({browse "https://github.com/econcz/PanelAuto.jl":PanelAuto.jl}, a port of
 rpanelauto). They give the same models, criteria and forecasts, e.g. for
@@ -299,8 +306,8 @@ panels, {opt nostepwise}, {opt maxmodels()} or fixed orders
 {pstd}
 Examples 1 to 5 use the default mode of {helpb arimaauto}, which is specific
 to Stata. Examples 6 and 7 use option {opt r}; the lines {cmd:* in R:} show
-the call of {cmd:panelauto()} of {bf:rpanelauto} 1.2.0 that gives the same
-models, and the comments below them the result of R ({bf:forecast} 9.0.2)
+the call of {cmd:panelauto()} of {bf:rpanelauto} 1.1.0 that gives the same
+models, and the comments below them the result of R ({bf:forecast} 9.1.0)
 and of {cmd:xtarimau}.
 
         * Example 1: the best model in every panel
@@ -421,8 +428,8 @@ code {bf:rc}{p_end}
 {synopt:{cmd:r(heterogeneity)}}for the orders {bf:p d q P D Q}: {bf:series},
 {bf:distinct}, {bf:mode}, {bf:modal_share}, {bf:mean} and {bf:sd} (with
 {opt heterogeneity}){p_end}
-{synopt:{cmd:r(forecasts)}}one row per panel and step: {bf:panel step time
-mean lower upper} (with {opt forecast()}){p_end}
+{synopt:{cmd:r(forecasts)}}one row per panel and step: {bf:panel step time}
+{bf:mean lower upper} (with {opt forecast()}){p_end}
 {p2colreset}{...}
 
 {pstd}
@@ -464,7 +471,10 @@ With {opt gaps(warn)}, it displays {it:warning: panel #: # gap(s) in}
 the missing values, but the unit root tests need series without gaps: the
 default mode then needs fixed orders ({opt arima()} and {opt sarima()}) or
 {opt stationary} and {opt noseasonal}, and option {opt r} fails (r(459)).
-{opt gaps(warn)} treats the series as equally spaced.{p_end}
+{opt gaps(warn)} treats the series as equally spaced; the time of its
+forecasts follows the last observation, as in Python and Julia
+({bf:rpanelauto} 1.1.0 counts from the first observation, so that the time
+can fall into the sample).{p_end}
 
 {phang}{c -} {bf:Short panels.} A panel too short for {helpb arimaauto}
 fails (e.g. r(2000)), where R's {cmd:auto.arima()} may return a degenerate
@@ -480,11 +490,22 @@ files in single precision ({cmd:float}) differ slightly from R's
 doubles.{p_end}
 
 {marker whatsnew}{...}
+{title:What's new in version 1.2.1}
+
+{pstd}
+Version 1.2.1 refers to {bf:forecast} 9.1.0 and {helpb arimaauto} 1.3.0,
+which can select other models than {bf:forecast} 9.0.x, and to
+{bf:rpanelauto} by its released version, 1.1.0 (it was called 1.2.0 here).
+
+{pstd}
+With {opt gaps(warn)}, the time of the forecasts in {cmd:r(forecasts)} now
+follows the last observation, as in Python and Julia; it was missing.
+
 {title:What's new in version 1.2.0}
 
 {pstd}
 Version 1.2.0 brings {cmd:xtarimau} to the functionality of
-{cmd:panelauto()} of the R package {bf:rpanelauto} 1.2.0 with
+{cmd:panelauto()} of the R package {bf:rpanelauto} 1.1.0 with
 {cmd:forecast::auto.arima}. With option {opt r} of {helpb arimaauto} 1.2.0,
 the selected models, criteria, forecasts and prediction intervals are those
 of R (and of the Python package {bf:pypanelauto} and the Julia package
@@ -582,4 +603,4 @@ seasonal unit root hypothesis. {it:Journal of Econometrics} 141: 548–573.
 
 {phang}
 Schwert, G. W. 1989. Tests for unit roots: A Monte Carlo investigation.
-{it:Journal of Business and Economic Statistics} 7: 147–159.
+{it:Journal of Business and Economic Statistics} 7: 147–159.{p_end}
