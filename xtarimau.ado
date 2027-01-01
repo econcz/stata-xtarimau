@@ -6,7 +6,7 @@ program define xtarimau, rclass
 		panel with arimaauto, the sister program of xtetsu. The user can run a
 		command or program before and after each estimation, generating new
 		variables, and export the estimates to a .ster file. With option r, it
-		corresponds to panelauto() of the R package rpanelauto 1.1.0 with
+		corresponds to panelauto() of the R package rpanelauto with
 		estimate = forecast::auto.arima (forecast 9.1.0): a table of the
 		models, the dispersion of the selected orders, forecasts with
 		prediction intervals, and the handling of errors, gaps and reverse

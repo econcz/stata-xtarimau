@@ -96,11 +96,11 @@ See [**Postestimation**](#postestimation) for features available after estimatio
 
 `xtarimau` selects the best \[S\]ARIMA\[X\] model in every panel of a panel dataset. Each series is a separate time series: `xtarimau` runs [`arimaauto`](https://github.com/econcz/stata-arimaauto) in each panel, collects the best models in one table, forecasts them and describes how much the selected orders differ across the panels. The panels are heterogeneous: nothing is pooled.
 
-In the default mode, [`arimaauto`](https://github.com/econcz/stata-arimaauto) selects the orders of integration by unit root tests (`hegy`, `dfgls` and `kpss`) and searches the orders of the ARMA part as the algorithm of Hyndman and Khandakar (2008). With option `r`, it reproduces `auto.arima()` of the R package **forecast** in every panel: `xtarimau` then corresponds to `panelauto()` of the R package **rpanelauto** 1.1.0 with `estimate = forecast::auto.arima`.
+In the default mode, [`arimaauto`](https://github.com/econcz/stata-arimaauto) selects the orders of integration by unit root tests (`hegy`, `dfgls` and `kpss`) and searches the orders of the ARMA part as the algorithm of Hyndman and Khandakar (2008). With option `r`, it reproduces `auto.arima()` of the R package **forecast** in every panel: `xtarimau` then corresponds to `panelauto()` of the R package **rpanelauto** with `estimate = forecast::auto.arima`.
 
 `xtarimau` is an estimation command: the estimates of every panel are stored as **ts\_**<i>#</i> (*#* being the position of the panel) or appended to a `.ster` file. Its sister programs are [`xtetsu`](https://github.com/econcz/stata-xtetsu) (exponential smoothing in every panel) and [`xtrevu`](https://github.com/econcz/stata-xtrevu) (reverse regressions).
 
-**Version of the R package forecast.** Option `r` of `xtarimau` 1.2.2 corresponds, with [`arimaauto`](https://github.com/econcz/stata-arimaauto) 1.3.0, to **rpanelauto** 1.1.0 with `auto.arima()` of **forecast** 9.1.0 (CRAN, December 10, 2026).
+**Version of the R package forecast.** Option `r` of `xtarimau` 1.2.2 corresponds, with [`arimaauto`](https://github.com/econcz/stata-arimaauto) 1.3.0, to **rpanelauto** with `auto.arima()` of **forecast** 9.1.0 (CRAN, December 10, 2026).
 
 ## Methods
 
@@ -120,7 +120,7 @@ A failure of [`arimaauto`](https://github.com/econcz/stata-arimaauto) in a panel
 
 **Heterogeneity.** The selected orders are discrete, so their dispersion across the panels is described without a test: for each order, the number of series, of distinct values, the most frequent value (the smallest if several), its share, the mean and the standard deviation.
 
-**Comparison with R.** With option `r`, `xtarimau` corresponds to `panelauto()` of **rpanelauto** 1.1.0:
+**Comparison with R.** With option `r`, `xtarimau` corresponds to `panelauto()` of **rpanelauto**:
 
 | *xtarimau* | *R's rpanelauto* |
 |:---|:---|
@@ -140,9 +140,9 @@ The estimates of each panel are those of `arima`. After `estimates restore ts_`<
 
 ## Remarks
 
-**Agreement with R.** With option `r`, the selected models, criteria, forecasts and prediction intervals agree with `panelauto()` of **rpanelauto** 1.1.0 and **forecast** 9.1.0. In a test of 105 annual, quarterly and monthly series, also in reverse time order, R, Python, Julia and Stata selected the same models; the criteria agree within 1e-7 and the forecasts and their limits within 2e-5 (relative), and `r(heterogeneity)` is identical. The default mode is specific to Stata.
+**Agreement with R.** With option `r`, the selected models, criteria, forecasts and prediction intervals agree with `panelauto()` of **rpanelauto** and **forecast** 9.1.0. In a test of 105 annual, quarterly and monthly series, also in reverse time order, R, Python, Julia and Stata selected the same models; the criteria agree within 1e-7 and the forecasts and their limits within 2e-5 (relative), and `r(heterogeneity)` is identical. The default mode is specific to Stata.
 
-**Equivalents in other languages.** The same panel wrapper is available in R ([rpanelauto](https://github.com/econcz/rpanelauto); version 1.1.0 or later), Python ([pypanelauto](https://github.com/econcz/pypanelauto)) and Julia ([PanelAuto.jl](https://github.com/econcz/PanelAuto.jl), a port of rpanelauto). They give the same models, criteria and forecasts, e.g. for Example 6:
+**Equivalents in other languages.** The same panel wrapper is available in R ([rpanelauto](https://github.com/econcz/rpanelauto)), Python ([pypanelauto](https://github.com/econcz/pypanelauto)) and Julia ([PanelAuto.jl](https://github.com/econcz/PanelAuto.jl), a port of rpanelauto). They give the same models, criteria and forecasts, e.g. for Example 6:
 
 > R: `r <- panelauto(d, "invest", c("company", "year"), estimate = forecast::auto.arima); as.data.frame(r); panelauto_forecast(r, h = 2)`<br>Python: `r = pa.panelauto(d, ["invest"], ["company", "year"], estimate=pa.auto_arima); pa.as_data_frame(r); pa.panelauto_forecast(r, h=2)`<br>Julia: `r = panelauto(d, ["invest"], ["company", "year"]; estimate=auto_arima); PanelAuto.as_data_frame(r); panelauto_forecast(r, 2)`
 
@@ -152,7 +152,7 @@ Their READMEs contain similar examples with their output.
 
 ## Examples
 
-Examples 1 to 5 use the default mode of [`arimaauto`](https://github.com/econcz/stata-arimaauto), which is specific to Stata. Examples 6 and 7 use option `r`; the lines `* in R:` show the call of `panelauto()` of **rpanelauto** 1.1.0 that gives the same models, and the comments below them the result of R (**forecast** 9.1.0) and of `xtarimau`.
+Examples 1 to 5 use the default mode of [`arimaauto`](https://github.com/econcz/stata-arimaauto), which is specific to Stata. Examples 6 and 7 use option `r`; the lines `* in R:` show the call of `panelauto()` of **rpanelauto** that gives the same models, and the comments below them the result of R (**forecast** 9.1.0) and of `xtarimau`.
 
 ```stata
 * Example 1: the best model in every panel
@@ -299,7 +299,7 @@ With <code>onerror(<i>warn</i>)</code>, `xtarimau` displays *warning: panel #: a
 
 ## Limitations
 
-- **Gaps.** With <code>gaps(<i>fill</i>)</code>, the missing values are filtered over. With option `r`, the results are those of R. The unit root tests of the default mode need series without gaps: it then needs fixed orders (`arima()` and `sarima()`) or `stationary` and `noseasonal`. <code>gaps(<i>warn</i>)</code> treats the series as equally spaced; the time of its forecasts follows the last observation, as in Python and Julia (**rpanelauto** 1.1.0 counts from the first observation, so that the time can fall into the sample).
+- **Gaps.** With <code>gaps(<i>fill</i>)</code>, the missing values are filtered over. With option `r`, the results are those of R. The unit root tests of the default mode need series without gaps: it then needs fixed orders (`arima()` and `sarima()`) or `stationary` and `noseasonal`. <code>gaps(<i>warn</i>)</code> treats the series as equally spaced; the time of its forecasts follows the last observation, as in Python and Julia (**rpanelauto** before 1.1.2 counts from the first observation, so that the time can fall into the sample).
 - **Missing values.** Missing values at the end of a panel are left out, unless the option `missing` of [`arimaauto`](https://github.com/econcz/stata-arimaauto) is specified with `r`: R keeps them, and its forecasts begin after them.
 - **Short panels.** A panel too short for the default mode of [`arimaauto`](https://github.com/econcz/stata-arimaauto) fails (e.g. r(2000)); use <code>onerror(<i>warn</i>)</code> or <code>onerror(<i>skip</i>)</code>. With option `r`, it gets the model of R.
 - **Number of panels.** Stata keeps at most 300 stored estimates; with more panels, `export()` is required.
@@ -307,13 +307,13 @@ With <code>onerror(<i>warn</i>)</code>, `xtarimau` displays *warning: panel #: a
 
 ## What's new in version 1.2.2
 
-Version 1.2.2 refers to **forecast** 9.1.0 and [`arimaauto`](https://github.com/econcz/stata-arimaauto) 1.3.0, which can select other models than **forecast** 9.0.x, and to **rpanelauto** by its released version, 1.1.0 (it was called 1.2.0 here).
+Version 1.2.2 refers to **forecast** 9.1.0 and [`arimaauto`](https://github.com/econcz/stata-arimaauto) 1.3.0, which can select other models than **forecast** 9.0.x, and to **rpanelauto** by its released version (it was called 1.2.0 here).
 
 With <code>gaps(<i>warn</i>)</code>, the time of the forecasts in `r(forecasts)` now follows the last observation, as in Python and Julia; it was missing. <code>gaps(<i>fill</i>)</code> now works with option `r`, and constant, incomplete and very short panels get the models of R (see [`arimaauto`](https://github.com/econcz/stata-arimaauto)).
 
 ## What's new in version 1.2.0
 
-Version 1.2.0 brings `xtarimau` to the functionality of `panelauto()` of the R package **rpanelauto** 1.1.0 with `forecast::auto.arima`. With option `r` of [`arimaauto`](https://github.com/econcz/stata-arimaauto) 1.2.0, the selected models, criteria, forecasts and prediction intervals are those of R (and of the Python package **pypanelauto** and the Julia package **PanelAuto.jl**):
+Version 1.2.0 brings `xtarimau` to the functionality of `panelauto()` of the R package **rpanelauto** with `forecast::auto.arima`. With option `r` of [`arimaauto`](https://github.com/econcz/stata-arimaauto) 1.2.0, the selected models, criteria, forecasts and prediction intervals are those of R (and of the Python package **pypanelauto** and the Julia package **PanelAuto.jl**):
 
 - `r(models)` is the table of R's `as.data.frame()`: one row per panel with the orders, the constant, the criteria, the number of observations, the number of coefficients **k** and the return code **rc**;
 - option `heterogeneity` and `r(heterogeneity)`, the dispersion of the selected orders across the panels (`panelauto_heterogeneity()`); `sdtest` is a synonym (version 1.1.0 ran an invalid `sdtesti`);

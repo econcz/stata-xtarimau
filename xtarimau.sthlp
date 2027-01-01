@@ -161,7 +161,7 @@ unit root tests ({helpb hegy}, {helpb dfgls} and {helpb kpss}) and searches
 the orders of the ARMA part as the algorithm of Hyndman and Khandakar (2008).
 With option {opt r}, it reproduces {cmd:auto.arima()} of the R package
 {bf:forecast} in every panel: {cmd:xtarimau} then corresponds to
-{cmd:panelauto()} of the R package {bf:rpanelauto} 1.1.0 with
+{cmd:panelauto()} of the R package {bf:rpanelauto} with
 {cmd:estimate = forecast::auto.arima}.
 
 {pstd}
@@ -173,7 +173,7 @@ regressions).
 
 {pstd}
 {bf:Version of the R package forecast.} Option {opt r} of {cmd:xtarimau} 1.2.2
-corresponds, with {helpb arimaauto} 1.3.0, to {bf:rpanelauto} 1.1.0 with
+corresponds, with {helpb arimaauto} 1.3.0, to {bf:rpanelauto} with
 {cmd:auto.arima()} of {bf:forecast} 9.1.0 (CRAN, December 10, 2026).
 
 {marker methods}{...}
@@ -226,7 +226,7 @@ several), its share, the mean and the standard deviation.
 
 {pstd}
 {bf:Comparison with R.} With option {opt r}, {cmd:xtarimau} corresponds to
-{cmd:panelauto()} of {bf:rpanelauto} 1.1.0:
+{cmd:panelauto()} of {bf:rpanelauto}:
 
 {p2colset 9 32 34 2}{...}
 {p2col:{it:xtarimau}}{it:R's rpanelauto}{p_end}
@@ -266,7 +266,7 @@ variables they create are merged into the dataset, e.g.
 {pstd}
 {bf:Agreement with R.} With option {opt r}, the selected models, criteria,
 forecasts and prediction intervals agree with {cmd:panelauto()} of
-{bf:rpanelauto} 1.1.0 and {bf:forecast} 9.1.0. In a test of 105 annual,
+{bf:rpanelauto} and {bf:forecast} 9.1.0. In a test of 105 annual,
 quarterly and monthly series, also in reverse time order, R, Python, Julia
 and Stata selected the same models; the criteria agree within 1e-7 and the
 forecasts and their limits within 2e-5 (relative), and
@@ -274,8 +274,8 @@ forecasts and their limits within 2e-5 (relative), and
 
 {pstd}
 {bf:Equivalents in other languages.} The same panel wrapper is available in
-R ({browse "https://github.com/econcz/rpanelauto":rpanelauto}; version
-1.1.0 or later), Python
+R ({browse "https://github.com/econcz/rpanelauto":rpanelauto}),
+Python
 ({browse "https://github.com/econcz/pypanelauto":pypanelauto}) and Julia
 ({browse "https://github.com/econcz/PanelAuto.jl":PanelAuto.jl}, a port of
 rpanelauto). They give the same models, criteria and forecasts, e.g. for
@@ -306,7 +306,7 @@ panels, {opt nostepwise}, {opt maxmodels()} or fixed orders
 {pstd}
 Examples 1 to 5 use the default mode of {helpb arimaauto}, which is specific
 to Stata. Examples 6 and 7 use option {opt r}; the lines {cmd:* in R:} show
-the call of {cmd:panelauto()} of {bf:rpanelauto} 1.1.0 that gives the same
+the call of {cmd:panelauto()} of {bf:rpanelauto} that gives the same
 models, and the comments below them the result of R ({bf:forecast} 9.1.0)
 and of {cmd:xtarimau}.
 
@@ -475,8 +475,8 @@ orders ({opt arima()} and {opt sarima()}) or {opt stationary} and
 {opt noseasonal}.
 {opt gaps(warn)} treats the series as equally spaced; the time of its
 forecasts follows the last observation, as in Python and Julia
-({bf:rpanelauto} 1.1.0 counts from the first observation, so that the time
-can fall into the sample).{p_end}
+({bf:rpanelauto} before 1.1.2 counts from the first observation, so that the
+time can fall into the sample).{p_end}
 
 {phang}{c -} {bf:Missing values.} Missing values at the end of a panel are
 left out, unless the option {opt missing} of {helpb arimaauto} is specified
@@ -501,7 +501,7 @@ doubles.{p_end}
 {pstd}
 Version 1.2.2 refers to {bf:forecast} 9.1.0 and {helpb arimaauto} 1.3.0,
 which can select other models than {bf:forecast} 9.0.x, and to
-{bf:rpanelauto} by its released version, 1.1.0 (it was called 1.2.0 here).
+{bf:rpanelauto} by its released version (it was called 1.2.0 here).
 
 {pstd}
 With {opt gaps(warn)}, the time of the forecasts in {cmd:r(forecasts)} now
@@ -513,7 +513,7 @@ very short panels get the models of R (see {helpb arimaauto}).
 
 {pstd}
 Version 1.2.0 brings {cmd:xtarimau} to the functionality of
-{cmd:panelauto()} of the R package {bf:rpanelauto} 1.1.0 with
+{cmd:panelauto()} of the R package {bf:rpanelauto} with
 {cmd:forecast::auto.arima}. With option {opt r} of {helpb arimaauto} 1.2.0,
 the selected models, criteria, forecasts and prediction intervals are those
 of R (and of the Python package {bf:pypanelauto} and the Julia package
